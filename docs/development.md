@@ -16,7 +16,10 @@
    overlapping ripples fade.
 4. [The pond shader](../shaders/pond.frag) uses the slope of that surface to
    shift reflections and refract the fish. It writes colour and stroke shape
-   to separate textures. The pond uses up to 112 × 112 cells.
+   to separate textures. The pond uses up to 112 × 112 cells. `KOI_CELLS` raises that cap and
+   `KOI_PITCH` sets how many physical pixels a cell is drawn across, so
+   `make CPPFLAGS="-DKOI_CELLS=1024 -DKOI_PITCH=2"` gives a finer pond.
+   `KOI_FISH` scales the fish as a percentage of their stock length.
 5. [The final pass](../shaders/dots.frag) resolves each stroke at the output
    resolution. Increasing the window scale keeps the same composition and
    adds pixels to the strokes.
