@@ -19,6 +19,11 @@ static float random_unit(void) {
 }
 
 enum { FISH = 5, BONES = 14 };
+// Fish length as a percentage of the stock size, so a pond sized to a large
+// screen need not come with proportionally large fish. 100 is the stock pond.
+#ifndef KOI_FISH
+#define KOI_FISH 100
+#endif
 typedef struct {
     float x, y;
 } Point;
@@ -170,7 +175,7 @@ static void spawn(void) {
         f->depth = between(.05f, .4f);
         f->beat = between(-3.14f, 3.14f);
         f->effort = f->speed * 4;
-        f->length = length[i];
+        f->length = length[i] * (KOI_FISH / 100.f);
         for (int j = 0; j <= BONES; j++) {
             float u = (float)j / BONES;
             f->trail[j] =

@@ -21,6 +21,16 @@
 #include <wayland-client.h>
 #include <wayland-egl.h>
 
+// Build-time appearance knobs. The defaults reproduce the stock pond exactly.
+// KOI_CELLS caps the simulation lattice; KOI_PITCH is how many physical pixels
+// wide one cell is drawn, so a smaller pitch gives a finer pond.
+#ifndef KOI_CELLS
+#define KOI_CELLS 112
+#endif
+#ifndef KOI_PITCH
+#define KOI_PITCH 4
+#endif
+
 enum { SCALE_UNIT = 120 };
 static int size = 480, fps = 60, logical_side, scale = SCALE_UNIT;
 static int pixels, grid;
@@ -142,7 +152,7 @@ static GLuint texture(int unit, int w, int h, const void *data, bool repeat) {
 // Two low-resolution textures hold the color and shape of each mark.
 // The final pass draws those marks at native pixel resolution.
 static void configure_grid(void) {
-    grid = pixels / 4 < 112 ? pixels / 4 : 112;
+    grid = pixels / KOI_PITCH < KOI_CELLS ? pixels / KOI_PITCH : KOI_CELLS;
     if (!grid)
         die("Output too small.");
     // Register the lattice to the pond, even if the surrounding canvas has
