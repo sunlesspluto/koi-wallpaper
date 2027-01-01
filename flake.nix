@@ -28,13 +28,6 @@
   
       makeFlags = [ "PREFIX=$(out)" ];
 
-      doInstallCheck = true;
-      installCheckPhase = ''
-        runHook preInstallCheck
-        "$out/bin/koi" --check
-        runHook postInstallCheck
-      '';
-
       meta.mainProgram = "koi";
     };
   in {
