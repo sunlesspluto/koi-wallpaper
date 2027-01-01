@@ -9,6 +9,7 @@
 
     koi-wallpaper = pkgs.stdenv.mkDerivation {
       pname = "koi-wallpaper";
+      version = "0.1.0";
       src = self;
 
       strictDeps = true;
@@ -34,7 +35,7 @@
         runHook postInstallCheck
       '';
 
-      meta.mainProgram = "koi-wallpaper";
+      meta.mainProgram = "koi";
     };
   in {
     packages.${system}.default = koi-wallpaper;
